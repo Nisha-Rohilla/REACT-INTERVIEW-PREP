@@ -6,6 +6,10 @@ import Radio from "./Radio";
 import MapFunc from "./MapFunc";
 import UseEffect from "./UseEffect";
 import UseRefHook from "./UseRefHook";
+import { BrowserRouter, Link, Route, Routes } from "react-router";
+import Home from "./Home";
+import Login from "./Login";
+import ContactUs from "./ContactUs";
 
 function App() {
   const [changeFruit, setChangeFruit] = useState("Banana");
@@ -45,7 +49,20 @@ function App() {
 
       {/* <UseEffect/> */}
 
-      <UseRefHook />
+      {/* <UseRefHook /> */}
+
+      <BrowserRouter>
+        <Routes>
+          <Route path="/" element={<Home/>} />
+          <Route path="/login" element={<Login/>} />
+          <Route path="/contact" element={<ContactUs />} />
+          <Route path="/*" element={<h1>Page Not Found {404} </h1>} />
+        </Routes>
+
+        <Link to="/login" >Login</Link>
+        <Link to="/contact">Contact Us</Link>
+        
+      </BrowserRouter>
 
 
     </>
